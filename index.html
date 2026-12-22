@@ -1,52 +1,278 @@
 <!doctype html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LightCapture: 3D scanning for iPhone</title>
-<meta name="description" content="LightCapture turns rooms and objects into 3D models on your iPhone. Try the free beta on TestFlight.">
+<title>LightCapture: LiDAR 3D scanner for iPhone | Floor plans, CAD and BIM</title>
+<meta name="description" content="Walk a room with your iPhone and get a measured 3D model, a floor plan and CAD, BIM and point-cloud files. Everything is processed on your iPhone. Try new furniture layouts too. Free beta on TestFlight.">
 <link rel="canonical" href="https://lightcapture.app/">
 <meta name="theme-color" content="#07080c">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LightCapture">
+<meta property="og:url" content="https://lightcapture.app/">
+<meta property="og:title" content="LightCapture: leave the room, take it with you">
+<meta property="og:description" content="iPhone LiDAR scanning for measured 3D models, floor plans, CAD, BIM and point clouds. Processed entirely on your iPhone.">
+<meta property="og:image" content="https://lightcapture.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 3D scan of a living room made with LightCapture">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "LightCapture",
+  "url": "https://lightcapture.app/",
+  "image": "https://lightcapture.app/icon.png",
+  "description": "LiDAR 3D scanner for iPhone. Scan rooms, buildings and objects, measure them, make floor plans, try new furniture layouts and export to CAD, BIM and point-cloud formats. All processing happens on the iPhone.",
+  "operatingSystem": "iOS",
+  "applicationCategory": "UtilitiesApplication",
+  "publisher": { "@type": "Organization", "name": "Yelldy Ltd", "email": "support@lightcapture.app" }
+}
+</script>
+
 <style>
+  :root {
+    --bg: #07080c; --text: #eef1f7; --muted: #9aa3b5; --line: rgba(255,255,255,0.09);
+    --cyan: #66e3ff; --card: rgba(255,255,255,0.035);
+  }
   * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
   body {
-    margin: 0; min-height: 100vh; min-height: 100svh;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 32px 24px; text-align: center;
-    background: #07080c; color: #eef1f7;
-    font: 20px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 18px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased; overflow-x: clip;
   }
-  img { width: 112px; height: 112px; border-radius: 25px; }
-  h1 { margin: 28px 0 8px; font-size: clamp(36px, 8vw, 56px); line-height: 1.1; letter-spacing: -0.02em; }
-  p { margin: 0 0 12px; max-width: 30em; }
-  .soon { margin-top: 20px; color: #ffd27a; font-weight: 600; }
+  a { color: var(--cyan); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Top bar */
+  header { display: flex; align-items: center; gap: 10px; padding: 22px 0; font-weight: 600; font-size: 17px; }
+  header img { width: 30px; height: 30px; border-radius: 7px; }
+
+  /* Hero */
+  .hero { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding: 48px 0 96px; }
+  .glow { position: absolute; z-index: -1; inset: -120px -200px auto auto; width: 820px; height: 820px; border-radius: 50%;
+    background: conic-gradient(from 200deg, #ff3b5c, #ffcc33, #3ddc84, #1ec8ff, #3d6bff, #b44dff, #ff3b5c);
+    filter: blur(140px); opacity: 0.28; }
+  .eyebrow { display: inline-block; margin-bottom: 22px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #ffd27a; background: rgba(255,210,122,0.06); }
+  h1 { margin: 0 0 22px; font-size: clamp(40px, 5.5vw, 70px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; }
+  h1 .grad { background: linear-gradient(90deg, #66e3ff, #8f7bff 45%, #ff6fae); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { margin: 0 0 34px; max-width: 30em; font-size: 20px; color: #c3cad8; }
+  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
   .beta {
-    display: inline-flex; align-items: center; gap: 12px; margin-top: 8px;
-    padding: 12px 22px 12px 16px; border-radius: 14px;
-    background: #000; border: 1px solid #a6a6a6; color: #fff; text-decoration: none;
-    text-align: left; line-height: 1.2;
+    display: inline-flex; align-items: center; gap: 12px; padding: 12px 24px 12px 16px; border-radius: 14px;
+    background: #fff; color: #000; text-decoration: none; line-height: 1.2; transition: transform .15s ease, box-shadow .15s ease;
+    box-shadow: 0 10px 40px rgba(102,227,255,0.18);
   }
-  .beta:hover, .beta:focus-visible { border-color: #fff; }
+  .beta:hover, .beta:focus-visible { transform: translateY(-2px); box-shadow: 0 14px 50px rgba(102,227,255,0.3); }
   .beta svg { width: 34px; height: 34px; flex: none; }
-  .beta small { display: block; font-size: 13px; color: #d0d4dc; }
-  .beta strong { display: block; font-size: 21px; font-weight: 600; }
-  .help { margin-top: 36px; color: #a9b1c1; font-size: 18px; }
-  a { color: #66e3ff; }
+  .beta small { display: block; font-size: 13px; color: #444; }
+  .beta strong { display: block; font-size: 21px; font-weight: 700; }
+  .cta-note { font-size: 15px; color: var(--muted); line-height: 1.4; }
+
+  /* Plan visual */
+  .visual { position: relative; margin-right: -90px; }
+  .scan { display: block; width: 122%; max-width: none; height: auto; margin-left: -14%;
+    filter: drop-shadow(0 40px 60px rgba(0,0,0,0.55));
+    -webkit-mask-image: linear-gradient(to top right, transparent 17%, #000 25%), linear-gradient(to top, transparent 0, #000 10%); mask-image: linear-gradient(to top right, transparent 17%, #000 25%), linear-gradient(to top, transparent 0, #000 10%);  -webkit-mask-composite: source-in; mask-composite: intersect; }
+  .tag { position: absolute; padding: 8px 14px; border-radius: 12px; font-size: 14px; font-weight: 600; white-space: nowrap;
+    background: rgba(14,16,24,0.82); border: 1px solid var(--line); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.45); }
+  .tag b { color: var(--cyan); font-weight: 700; }
+  .tag.t1 { bottom: 4%; left: 34%; }
+
+  /* Gallery */
+  .gallery { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; }
+  figure { margin: 0; display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+  figure img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; }
+  .wide { background: radial-gradient(circle at 60% 40%, rgba(61,220,132,0.13), transparent 65%), var(--card); }
+  .paper img { background: #fff; object-fit: contain; padding: 18px; }
+  figcaption { padding: 18px 24px; color: var(--muted); font-size: 16px; border-top: 1px solid var(--line); }
+  figcaption b { display: block; color: var(--text); font-size: 18px; }
+
+  /* Rearrange */
+  .rearrange { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
+  .rearrange .sub { margin-bottom: 24px; }
+  .idea { color: var(--text); font-family: inherit; cursor: pointer; transition: transform .15s ease; display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 16px;
+    background: linear-gradient(90deg, rgba(102,227,255,0.16), rgba(143,123,255,0.2)); border: 1px solid rgba(143,123,255,0.45); }
+  .idea:hover { transform: translateY(-2px); } .idea:active { transform: scale(.97); }
+  .idea svg { width: 20px; height: 20px; }
+  .plan { position: relative; padding: 26px; border-radius: 28px; border: 1px solid var(--line);
+    background: radial-gradient(circle at 60% 45%, rgba(143,123,255,0.16), transparent 70%), var(--card); }
+  .plan svg { display: block; width: 100%; height: auto; }
+  .plan g { animation: 14s cubic-bezier(.65,0,.35,1) infinite; }
+  .floor { fill: #10131c; stroke: #e6ebf5; stroke-width: .1; } .gap { stroke: #10131c; stroke-width: .13; }
+  .door { fill: none; stroke: #6b7488; stroke-width: .02; } .win { stroke: #66e3ff; stroke-width: .1; } .tv { fill: #ffd27a; }
+  .body { fill: #3a3f66; } .back { fill: #8f7bff; } .table { fill: #28454f; stroke: #66e3ff; stroke-width: .02; } .ln { stroke: #10131c; stroke-width: .015; }
+  .state { position: relative; height: 34px; width: 92px; margin: 18px auto 0; }
+  .state span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 999px; font-size: 14px; font-weight: 600; opacity: 0;
+    background: rgba(14,16,24,0.85); border: 1px solid var(--line); animation: 14s linear infinite; }
+  .state span:nth-child(1) { animation-name: s0; } .state span:nth-child(2) { animation-name: s1; opacity: 1; }
+  .state span:nth-child(3) { animation-name: s2; } .state span:nth-child(4) { animation-name: s3; }
+  @keyframes s0 { 0%,20%{opacity:1} 22%,96%{opacity:0} 98%,100%{opacity:1} }
+  @keyframes s1 { 0%,21%{opacity:0} 23%,45%{opacity:1} 47%,100%{opacity:0} }
+  @keyframes s2 { 0%,46%{opacity:0} 48%,70%{opacity:1} 72%,100%{opacity:0} }
+  @keyframes s3 { 0%,71%{opacity:0} 73%,95%{opacity:1} 97%,100%{opacity:0} }
+  @keyframes p5 { 0%,18%{transform:translate(0.355px,0.888px) rotate(-90.0deg)} 25%,43%{transform:translate(0.539px,-1.137px) rotate(-180.0deg)} 50%,68%{transform:translate(-0.061px,-2.096px) rotate(-90.0deg)} 75%,93%{transform:translate(0.738px,-1.379px) rotate(-180.0deg)} 100%{transform:translate(0.355px,0.888px) rotate(-90.0deg)} }
+  @keyframes p6 { 0%,18%{transform:translate(1.308px,0.888px) rotate(90.0deg)} 25%,43%{transform:translate(0.561px,-2.412px) rotate(0.0deg)} 50%,68%{transform:translate(1.189px,-2.096px) rotate(90.0deg)} 75%,93%{transform:translate(0.738px,-2.629px) rotate(0.0deg)} 100%{transform:translate(1.308px,0.888px) rotate(90.0deg)} }
+  @keyframes p7 { 0%,18%{transform:translate(0.831px,0.515px) rotate(0.0deg)} 25%,43%{transform:translate(1.264px,-1.762px) rotate(90.0deg)} 50%,68%{transform:translate(0.564px,-1.371px) rotate(180.0deg)} 75%,93%{transform:translate(1.463px,-2.004px) rotate(90.0deg)} 100%{transform:translate(0.831px,0.515px) rotate(0.0deg)} }
+  @keyframes p8 { 0%,18%{transform:translate(-0.862px,-1.218px) rotate(-90.0deg)} 25%,43%{transform:translate(1.835px,1.060px) rotate(-180.0deg)} 50%,68%{transform:translate(2.484px,1.027px) rotate(-180.0deg)} 75%,93%{transform:translate(2.457px,0.977px) rotate(-180.0deg)} 100%{transform:translate(-0.862px,-1.218px) rotate(-90.0deg)} }
+  @keyframes p0 { 0%,18%{transform:translate(3.071px,-0.008px) rotate(90.0deg)} 25%,43%{transform:translate(3.182px,-0.256px) rotate(90.0deg)} 50%,68%{transform:translate(3.282px,-0.242px) rotate(90.0deg)} 75%,93%{transform:translate(3.237px,-0.249px) rotate(90.0deg)} 100%{transform:translate(3.071px,-0.008px) rotate(90.0deg)} }
+  @keyframes p1 { 0%,18%{transform:translate(2.043px,0.841px) rotate(180.0deg)} 25%,43%{transform:translate(0.712px,0.837px) rotate(180.0deg)} 50%,68%{transform:translate(0.869px,0.724px) rotate(180.0deg)} 75%,93%{transform:translate(-0.581px,-1.244px) rotate(270.0deg)} 100%{transform:translate(2.043px,0.841px) rotate(180.0deg)} }
+  @keyframes p2 { 0%,18%{transform:translate(1.555px,-1.816px) rotate(0.0deg)} 25%,43%{transform:translate(2.995px,-2.569px) rotate(90.0deg)} 50%,68%{transform:translate(-0.646px,-0.588px) rotate(-90.0deg)} 75%,93%{transform:translate(0.830px,0.922px) rotate(-180.0deg)} 100%{transform:translate(1.555px,-1.816px) rotate(0.0deg)} }
+  @keyframes p3 { 0%,18%{transform:translate(1.696px,-0.586px) rotate(90.0deg)} 25%,43%{transform:translate(1.743px,-0.304px) rotate(-90.0deg)} 50%,68%{transform:translate(1.877px,-0.242px) rotate(90.0deg)} 75%,93%{transform:translate(1.832px,-0.249px) rotate(90.0deg)} 100%{transform:translate(1.696px,-0.586px) rotate(90.0deg)} }
+  @keyframes p4 { 0%,18%{transform:translate(0.831px,0.888px) rotate(180.0deg)} 25%,43%{transform:translate(0.496px,-1.787px) rotate(90.0deg)} 50%,68%{transform:translate(0.564px,-2.096px) rotate(90.0deg)} 75%,93%{transform:translate(0.738px,-2.004px) rotate(0.0deg)} 100%{transform:translate(0.831px,0.888px) rotate(180.0deg)} }
+  @media (prefers-reduced-motion: reduce) { .plan g, .state span { animation: none; } .idea { display: none; } }
+
+  /* Steps */
+  section { padding: 84px 0; border-top: 1px solid var(--line); }
+  h2 { margin: 0 0 14px; font-size: clamp(30px, 4vw, 44px); line-height: 1.1; letter-spacing: -0.025em; font-weight: 750; }
+  .sub { margin: 0 0 44px; color: var(--muted); max-width: 34em; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .step { padding: 28px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+  .step .n { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-bottom: 18px; border-radius: 10px;
+    font-weight: 700; font-size: 16px; color: #000; background: linear-gradient(135deg, #66e3ff, #8f7bff); }
+  .step h3 { margin: 0 0 8px; font-size: 21px; letter-spacing: -0.01em; }
+  .step p { margin: 0; color: var(--muted); font-size: 17px; }
+  .formats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+  .formats span { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 14px; font-weight: 600;
+    color: #c9cfdb; font-family: ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: 0.02em; }
+
+  /* Privacy */
+  .private { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; padding: 48px; border-radius: 28px;
+    background: linear-gradient(135deg, rgba(102,227,255,0.08), rgba(143,123,255,0.06)); border: 1px solid rgba(102,227,255,0.18); }
+  .private svg { width: 76px; height: 76px; }
+  .private h2 { margin-bottom: 10px; }
+  .private p { margin: 0; color: #c3cad8; max-width: 36em; }
+
+  footer { padding: 48px 0 60px; border-top: 1px solid var(--line); color: var(--muted); font-size: 16px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 64px; padding: 24px 0 72px; }
+    .glow { inset: -100px -300px auto auto; width: 600px; height: 600px; }
+    .visual { margin-right: 0; } .scan { width: 116%; margin-left: -8%; }
+    .gallery { grid-template-columns: 1fr; }
+    .rearrange { grid-template-columns: 1fr; gap: 36px; } .plan { padding: 16px; }
+    .steps { grid-template-columns: 1fr; }
+    .private { grid-template-columns: 1fr; padding: 32px; gap: 20px; }
+    section { padding: 64px 0; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <img src="icon.png" alt="LightCapture app icon">
-  <h1>LightCapture</h1>
-  <p>Turn rooms and objects into 3D models with your iPhone.</p>
-  <p class="soon">Coming soon to the App Store</p>
-  <a class="beta" href="https://testflight.apple.com/join/Ubphxdft">
-    <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#1a8cff"/><path d="M17 8v13m0 0-5.5-5.5M17 21l5.5-5.5M10 25.5h14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <span><small>Try the free beta on</small><strong>TestFlight</strong></span>
-  </a>
-  <p class="help">Questions or help with testing?<br><a href="mailto:support@lightcapture.app">support@lightcapture.app</a></p>
-</main>
+<div class="wrap">
+  <header><img src="icon.png" alt="" width="30" height="30">LightCapture</header>
+
+  <main>
+    <div class="hero">
+      <div class="glow" aria-hidden="true"></div>
+      <div>
+        <span class="eyebrow">LiDAR 3D scanning for iPhone</span>
+        <h1>Leave the room.<br><span class="grad">Take it with you.</span></h1>
+        <p class="lede">LightCapture turns your iPhone into a 3D scanner. Walk around a room, building or garden, then measure it, plan it and share it from anywhere.</p>
+        <div class="cta">
+          <a class="beta" href="https://testflight.apple.com/join/Ubphxdft">
+            <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#1a8cff"/><path d="M17 8v13m0 0-5.5-5.5M17 21l5.5-5.5M10 25.5h14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><small>Try the free beta on</small><strong>TestFlight</strong></span>
+          </a>
+          <span class="cta-note">Coming soon to the App Store.<br>Best on iPhone Pro models with LiDAR.</span>
+        </div>
+      </div>
+
+      <div class="visual">
+        <img class="scan" src="scan-indoor.webp" alt="3D scan of a living room made with LightCapture, with stone walls, a striped wooden floor and glass doors" width="1600" height="1100">
+        <div class="tag t1"><b>Real iPhone scan</b></div>
+      </div>
+    </div>
+
+    <section>
+      <h2>Indoors. Outdoors. On paper.</h2>
+      <p class="sub">Capture a single room or the whole garden, then turn rooms into measured floor plans.</p>
+      <div class="gallery">
+        <figure class="wide">
+          <img src="scan-outdoor.webp" alt="3D scan of a garden made with LightCapture, with a curved stone path, shrubs and white outbuildings" width="1600" height="1100" loading="lazy">
+          <figcaption><b>Outdoor scan</b>A garden path and outbuildings</figcaption>
+        </figure>
+        <figure class="paper">
+          <img src="plan.png" alt="Floor plan made by LightCapture: a 22.5 square metre living room with wall lengths, doors, windows and furniture" width="900" height="854" loading="lazy">
+          <figcaption><b>Floor plan</b>22.5 m² living room, 1:50 at A4</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="rearrange">
+        <div>
+          <h2>Move the sofa.<br>Not your back.</h2>
+          <p class="sub">See your own furniture in new places before lifting a thing. Tap for an idea and LightCapture suggests a layout, with every piece at its real size and doors and walkways in mind. Or move the pieces yourself.</p>
+          <button class="idea" type="button" id="idea"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><g fill="currentColor"><circle cx="6.5" cy="6.5" r="1.5"/><circle cx="13.5" cy="13.5" r="1.5"/><circle cx="10" cy="10" r="1.5"/></g></svg>Give me an idea</button>
+        </div>
+        <div class="plan">
+          <svg viewBox="-1.35 -3.48 5.4 5.02" role="img" aria-label="Animated floor plan: LightCapture moving a living room's furniture between its current layout and three suggested ones">
+            <path d="M-1.154-3.282H3.412V-1.753H3.855V1.346H-1.154Z" class="floor"/>
+            <path class="gap" d="M-.65 1.346H.13M-1.154-2.506V-1.764"/><path class="door" d="M.13 1.346V.565A.78.78 0 0 0-.65 1.346M-1.154-1.764H-.411A.743.743 0 0 0-1.154-2.506"/>
+            <path class="win" d="M3.855-1.47V-.418M3.855-.024V1.048"/><rect class="tv" x="1.03" y="-3.2" width="1.2" height=".08" rx=".03"/>
+            <g style="transform:translate(0.539px,-1.137px) rotate(-180.0deg);animation-name:p5"><rect x="-0.240" y="-0.285" width="0.480" height="0.570" rx="0.09" class="body"/><rect x="-0.240" y="-0.285" width="0.480" height="0.100" rx="0.05" class="back"/></g>
+            <g style="transform:translate(0.561px,-2.412px) rotate(0.0deg);animation-name:p6"><rect x="-0.240" y="-0.285" width="0.480" height="0.570" rx="0.09" class="body"/><rect x="-0.240" y="-0.285" width="0.480" height="0.100" rx="0.05" class="back"/></g>
+            <g style="transform:translate(1.264px,-1.762px) rotate(90.0deg);animation-name:p7"><rect x="-0.240" y="-0.285" width="0.480" height="0.570" rx="0.09" class="body"/><rect x="-0.240" y="-0.285" width="0.480" height="0.100" rx="0.05" class="back"/></g>
+            <g style="transform:translate(1.835px,1.060px) rotate(-180.0deg);animation-name:p8"><rect x="-0.210" y="-0.260" width="0.420" height="0.520" rx="0.09" class="body"/><rect x="-0.210" y="-0.260" width="0.420" height="0.100" rx="0.05" class="back"/></g>
+            <g style="transform:translate(3.182px,-0.256px) rotate(90.0deg);animation-name:p0"><rect x="-1.355" y="-0.590" width="2.710" height="1.180" rx="0.1" class="body"/><rect x="-1.355" y="-0.590" width="2.710" height="0.220" rx="0.09" class="back"/><rect x="-1.355" y="-0.590" width="0.160" height="1.180" rx="0.08" class="back"/><rect x="1.195" y="-0.590" width="0.160" height="1.180" rx="0.08" class="back"/><path class="ln" d="M-0.398 -0.350V0.560"/><path class="ln" d="M0.398 -0.350V0.560"/></g>
+            <g style="transform:translate(0.712px,0.837px) rotate(180.0deg);animation-name:p1"><rect x="-0.415" y="-0.505" width="0.830" height="1.010" rx="0.1" class="body"/><rect x="-0.415" y="-0.505" width="0.830" height="0.220" rx="0.09" class="back"/><rect x="-0.415" y="-0.505" width="0.160" height="1.010" rx="0.08" class="back"/><rect x="0.255" y="-0.505" width="0.160" height="1.010" rx="0.08" class="back"/></g>
+            <g style="transform:translate(2.995px,-2.569px) rotate(90.0deg);animation-name:p2"><rect x="-0.370" y="-0.395" width="0.740" height="0.790" rx="0.1" class="body"/><rect x="-0.370" y="-0.395" width="0.740" height="0.220" rx="0.09" class="back"/><rect x="-0.370" y="-0.395" width="0.160" height="0.790" rx="0.08" class="back"/><rect x="0.210" y="-0.395" width="0.160" height="0.790" rx="0.08" class="back"/></g>
+            <g style="transform:translate(1.743px,-0.304px) rotate(-90.0deg);animation-name:p3"><rect x="-0.600" y="-0.365" width="1.200" height="0.730" rx="0.06" class="table"/></g>
+            <g style="transform:translate(0.496px,-1.787px) rotate(90.0deg);animation-name:p4"><rect x="-0.560" y="-0.460" width="1.120" height="0.920" rx="0.06" class="table"/></g>
+          </svg>
+          <div class="state" aria-hidden="true"><span>Now</span><span>Idea 1</span><span>Idea 2</span><span>Idea 3</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>From walk-through to drawings</h2>
+      <p class="sub">No tape measure, no tripod, no laptop. Just the iPhone in your pocket.</p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Scan</h3><p>Walk slowly around the space. LiDAR measures as you go and shows you what's covered.</p></div>
+        <div class="step"><span class="n">2</span><h3>Measure</h3><p>Get wall lengths, room sizes, doors and windows, and a textured 3D model you can walk through.</p></div>
+        <div class="step"><span class="n">3</span><h3>Export</h3><p>Send a floor plan to CAD, a BIM model (IFC) to your design tools, or a point cloud to your survey software.</p></div>
+      </div>
+      <div class="formats" aria-label="Export formats">
+        <span>PDF</span><span>DXF</span><span>IFC</span><span>E57</span><span>USDZ</span><span>OBJ</span><span>GLB</span><span>PLY</span><span>STL</span>
+      </div>
+    </section>
+
+    <section>
+      <div class="private">
+        <svg viewBox="0 0 76 76" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#66e3ff"/><stop offset="1" stop-color="#8f7bff"/></linearGradient></defs><rect x="14" y="32" width="48" height="36" rx="9" fill="url(#g)"/><path d="M24 32v-8a14 14 0 0 1 28 0v8" fill="none" stroke="url(#g)" stroke-width="6" stroke-linecap="round"/><circle cx="38" cy="48" r="5" fill="#07080c"/><rect x="35.5" y="50" width="5" height="9" rx="2.5" fill="#07080c"/></svg>
+        <div>
+          <h2>Your scans stay on your iPhone.</h2>
+          <p>Every model, plan and measurement is processed on the phone itself. Nothing is uploaded, no account is needed, and nothing is shared unless you choose to send it.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Questions or help with testing? <a href="mailto:support@lightcapture.app">support@lightcapture.app</a></span>
+    <span>© 2026 Yelldy Ltd</span>
+  </footer>
+</div>
+<script>
+  // "Give me an idea": jump to the start of the next furniture move (the loop is 14 s).
+  document.getElementById('idea').addEventListener('click', function () {
+    var plan = document.querySelector('.plan');
+    var all = document.getAnimations().filter(function (a) { return a.effect && plan.contains(a.effect.target); });
+    if (!all.length) return;
+    var now = all[0].currentTime % 14000;
+    var next = [2520, 6020, 9520, 13020].find(function (t) { return t > now + 50; }) || 16520;
+    all.forEach(function (a) { a.currentTime = next; });
+  });
+</script>
 </body>
 </html>
