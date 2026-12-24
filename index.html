@@ -56,9 +56,9 @@
 
   /* Hero */
   .hero { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding: 48px 0 96px; }
-  .glow { position: absolute; z-index: -1; inset: -120px -200px auto auto; width: 820px; height: 820px; border-radius: 50%;
-    background: conic-gradient(from 200deg, #ff3b5c, #ffcc33, #3ddc84, #1ec8ff, #3d6bff, #b44dff, #ff3b5c);
-    filter: blur(140px); opacity: 0.28; }
+  /* The glow is a ready-blurred picture: a live CSS blur this large sometimes drew with a hard seam. */
+  .glow { position: absolute; z-index: -1; inset: -460px -540px auto auto; width: 1500px; height: 1500px;
+    background: url(glow.png) center / 100% 100% no-repeat; opacity: 0.28; pointer-events: none; }
   .eyebrow { display: inline-block; margin-bottom: 22px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px;
     font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #ffd27a; background: rgba(255,210,122,0.06); }
   h1 { margin: 0 0 22px; font-size: clamp(40px, 5.5vw, 70px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 800; }
@@ -156,7 +156,7 @@
 
   @media (max-width: 860px) {
     .hero { grid-template-columns: 1fr; gap: 64px; padding: 24px 0 72px; }
-    .glow { inset: -100px -300px auto auto; width: 600px; height: 600px; }
+    .glow { inset: -440px -640px auto auto; width: 1280px; height: 1280px; }
     .visual { margin-right: 0; } .scan { width: 116%; margin-left: -8%; }
     .gallery { grid-template-columns: 1fr; }
     .rearrange { grid-template-columns: 1fr; gap: 36px; } .plan { padding: 16px; }
