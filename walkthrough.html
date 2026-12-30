@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaussian splat app for iPhone: scan a room | LightCapture</title>
+<meta name="description" content="Scan a room with your iPhone and look around it again as a Gaussian splat, right down to the view through the window. Made on your iPhone. Free beta.">
+<link rel="canonical" href="https://lightcapture.app/walkthrough.html">
+<meta name="theme-color" content="#07080c">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LightCapture">
+<meta property="og:url" content="https://lightcapture.app/walkthrough.html">
+<meta property="og:title" content="Be there again.">
+<meta property="og:description" content="Scan a room with your iPhone and look around it again as a Gaussian splat, right down to the view through the window. Made on your iPhone. Free beta.">
+<meta property="og:image" content="https://lightcapture.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A 3D scan of a living room made with LightCapture">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "name": "A room scanned with an iPhone, as a Gaussian splat",
+  "description": "Looking around a sunroom in LightCapture's Walkthrough mode, with a tree and a driveway outside the window. Scanned and made on an iPhone.",
+  "thumbnailUrl": "https://lightcapture.app/walkthrough.jpg",
+  "contentUrl": "https://lightcapture.app/walkthrough.mp4",
+  "uploadDate": "2026-12-30T12:00:00+00:00",
+  "duration": "PT7S"
+}
+</script>
+
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<div class="wrap">
+  <header><a class="home" href="index.html"><img src="icon.png" alt="" width="30" height="30">LightCapture</a><nav><a href="floor-plans.html">Floor plans</a><a href="walkthrough.html">Walkthrough</a></nav></header>
+
+  <main>
+    <div class="hero film">
+      <div class="glow" aria-hidden="true"></div>
+      <div>
+        <span class="eyebrow">Gaussian splats on iPhone</span>
+        <h1>Be there <span class="grad">again.</span></h1>
+        <p class="lede">Walkthrough mode turns a scan into a Gaussian splat: a photo-like 3D scene you can move around in. The rug, the curtains, even the tree outside the window.</p>
+        <div class="cta">
+          <a class="beta" href="https://testflight.apple.com/join/Ubphxdft">
+            <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="8" fill="#1a8cff"/><path d="M17 8v13m0 0-5.5-5.5M17 21l5.5-5.5M10 25.5h14" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><small>Try the free beta on</small><strong>TestFlight</strong></span>
+          </a>
+          <span class="cta-note">Coming soon to the App Store.<br>Best on iPhone Pro models with LiDAR.</span>
+        </div>
+      </div>
+        <button class="phone" type="button" id="walk" aria-label="Gaussian splat of a sunroom on an iPhone, moving between two sofas with a tree and a driveway outside the window. Press to play or pause.">
+          <video src="walkthrough.mp4" poster="walkthrough.jpg" width="720" height="1444" preload="none" muted loop playsinline></video>
+        </button>
+    </div>
+
+    <section>
+      <h2>What’s a Gaussian splat?</h2>
+      <p class="sub">Most 3D models are a hard shell with photos stuck on. A splat is a cloud of tiny, soft dabs of colour, a bit like a painting you can step into. It suits the things a shell struggles with: leaves, fabric, glass and the view outside.</p>
+      <p class="sub" style="margin-bottom: 0">LightCapture makes it on your iPhone. Your home never leaves your pocket unless you choose to share it.</p>
+    </section>
+
+    <section>
+      <h2>One for the memory. One for the maths.</h2>
+      <p class="sub">Pick one before you start, so the app knows what to look for.</p>
+      <div class="steps pair">
+        <div class="step"><h3>Walkthrough</h3><p>For places you want to see again: the first flat, the house you grew up in, the room before the builders arrive.</p></div>
+        <div class="step"><h3>Measure</h3><p>For sizes you can work with: floor plans, room areas, and CAD and BIM files. <a class="more" href="floor-plans.html">See the floor plans ›</a></p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Good to know</h2>
+      <div class="qa" style="margin-top: 34px">
+        <div><h3>How do I get a good one?</h3><p>Bright daylight, a slow walk, and a look at everything from more than one spot. A ring on the screen fills up as you go. When it’s full, you have enough.</p></div>
+        <div><h3>How long does it take?</h3><p>Scanning takes a few minutes. Making the splat can take 50 minutes or so, so plug your iPhone in and put the kettle on.</p></div>
+        <div><h3>Can I use it somewhere else?</h3><p>Yes. Share it as a PLY or a small SPZ file and open it in other apps that read Gaussian splats.</p></div>
+        <div><h3>Is it finished?</h3><p>Not yet. Walkthrough is in beta and still improving. Some scans look wonderful, and some show soft patches where the camera didn’t get a good look.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Questions or help with testing? <a href="mailto:support@lightcapture.app">support@lightcapture.app</a></span>
+    <span>© 2026 Yelldy Ltd</span>
+  </footer>
+</div>
+<script src="walk.js"></script>
+</body>
+</html>
