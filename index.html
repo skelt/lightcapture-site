@@ -88,7 +88,8 @@
   .tag.t1 { bottom: 4%; left: 34%; }
 
   /* Gallery */
-  .gallery { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; }
+  .outdoors { display: grid; grid-template-columns: 1fr 1.9fr; gap: 56px; align-items: center; }
+  .outdoors .sub { margin-bottom: 0; }
   figure { margin: 0; display: flex; flex-direction: column; border-radius: 24px; overflow: hidden; border: 1px solid var(--line); background: var(--card); }
   figure img { display: block; width: 100%; flex: 1; min-height: 0; object-fit: cover; }
   .wide { background: radial-gradient(circle at 60% 40%, rgba(61,220,132,0.13), transparent 65%), var(--card); }
@@ -96,21 +97,31 @@
   figcaption { padding: 18px 24px; color: var(--muted); font-size: 16px; border-top: 1px solid var(--line); }
   figcaption b { display: block; color: var(--text); font-size: 18px; }
 
+  /* Walkthrough */
+  .walk { display: grid; grid-template-columns: 330px 1fr; gap: 84px; align-items: center; max-width: 960px; margin: 0 auto; }
+  .walk .sub { margin-bottom: 20px; }
+  .walk .sub:last-child { margin-bottom: 0; }
+  .phone { display: block; width: 100%; max-width: 330px; margin: 0 auto; padding: 9px; border: 1px solid rgba(255,255,255,0.16); border-radius: 48px; background: #000; cursor: pointer;
+    box-shadow: 0 40px 80px rgba(0,0,0,0.55), 0 0 90px rgba(143,123,255,0.16); }
+  .phone:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+  .phone video, .phone img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1444; border-radius: 39px; }
+
   /* Rearrange */
-  .rearrange { display: grid; grid-template-columns: 1fr 1.15fr; gap: 56px; align-items: center; }
-  .rearrange .sub { margin-bottom: 24px; }
+  .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
   .idea { color: var(--text); font-family: inherit; cursor: pointer; transition: transform .15s ease; display: inline-flex; align-items: center; gap: 10px; padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 16px;
     background: linear-gradient(90deg, rgba(102,227,255,0.16), rgba(143,123,255,0.2)); border: 1px solid rgba(143,123,255,0.45); }
   .idea:hover { transform: translateY(-2px); } .idea:active { transform: scale(.97); }
   .idea svg { width: 20px; height: 20px; }
-  .plan { position: relative; padding: 26px; border-radius: 28px; border: 1px solid var(--line);
-    background: radial-gradient(circle at 60% 45%, rgba(143,123,255,0.16), transparent 70%), var(--card); }
-  .plan svg { display: block; width: 100%; height: auto; }
+  /* The padding draws the room about as big as on the floor plan beside it. */
+  .plan { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 24px 9.5%;
+    background: radial-gradient(circle at 60% 45%, rgba(143,123,255,0.16), transparent 70%); }
+  .plan > svg { display: block; width: 100%; height: auto; }
+  .try { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin-top: 16px; }
   .plan g { animation: 14s cubic-bezier(.65,0,.35,1) infinite; }
   .floor { fill: #10131c; stroke: #e6ebf5; stroke-width: .1; } .gap { stroke: #10131c; stroke-width: .13; }
   .door { fill: none; stroke: #6b7488; stroke-width: .02; } .win { stroke: #66e3ff; stroke-width: .1; } .tv { fill: #ffd27a; }
   .body { fill: #3a3f66; } .back { fill: #8f7bff; } .table { fill: #28454f; stroke: #66e3ff; stroke-width: .02; } .ln { stroke: #10131c; stroke-width: .015; }
-  .state { position: relative; height: 34px; width: 92px; margin: 18px auto 0; }
+  .state { position: relative; height: 34px; width: 92px; }
   .state span { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 999px; font-size: 14px; font-weight: 600; opacity: 0;
     background: rgba(14,16,24,0.85); border: 1px solid var(--line); animation: 14s linear infinite; }
   .state span:nth-child(1) { animation-name: s0; } .state span:nth-child(2) { animation-name: s1; opacity: 1; }
@@ -158,8 +169,9 @@
     .hero { grid-template-columns: 1fr; gap: 64px; padding: 24px 0 72px; }
     .glow { inset: -440px -640px auto auto; width: 1280px; height: 1280px; }
     .visual { margin-right: 0; } .scan { width: 116%; margin-left: -8%; }
-    .gallery { grid-template-columns: 1fr; }
-    .rearrange { grid-template-columns: 1fr; gap: 36px; } .plan { padding: 16px; }
+    .outdoors { grid-template-columns: 1fr; gap: 36px; }
+    .walk { grid-template-columns: 1fr; gap: 44px; } .walk > div { order: -1; }
+    .plans { grid-template-columns: 1fr; }
     .steps { grid-template-columns: 1fr; }
     .private { grid-template-columns: 1fr; padding: 32px; gap: 20px; }
     section { padding: 64px 0; }
@@ -193,44 +205,59 @@
     </div>
 
     <section>
-      <h2>Indoors. Outdoors. On paper.</h2>
-      <p class="sub">Capture a single room or the whole garden, then turn rooms into measured floor plans.</p>
-      <div class="gallery">
+      <div class="walk">
+        <button class="phone" type="button" id="walk" aria-label="Gaussian splat of a sunroom on an iPhone, moving between two sofas with a tree and a driveway outside the window. Press to play or pause.">
+          <video src="walkthrough.mp4" poster="walkthrough.jpg" width="720" height="1444" autoplay muted loop playsinline></video>
+        </button>
+        <div>
+          <h2>Step back inside.</h2>
+          <p class="sub">Walkthrough mode turns a scan into a Gaussian splat: a 3D scene you can look around again, right down to the view through the window.</p>
+          <p class="sub">Your first flat. Your gran’s kitchen. The living room on Christmas morning. Keep the places you’ll miss.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="outdoors">
+        <div>
+          <h2>Indoors.<br>Outdoors.</h2>
+          <p class="sub">Capture a single room or the whole garden.</p>
+        </div>
         <figure class="wide">
           <img src="scan-outdoor.webp" alt="3D scan of a garden made with LightCapture, with a curved stone path, shrubs and white outbuildings" width="1600" height="1100" loading="lazy">
           <figcaption><b>Outdoor scan</b>A garden path and outbuildings</figcaption>
-        </figure>
-        <figure class="paper">
-          <img src="plan.png" alt="Floor plan made by LightCapture: a 22.5 square metre living room with wall lengths, doors, windows and furniture" width="900" height="854" loading="lazy">
-          <figcaption><b>Floor plan</b>22.5 m² living room, 1:50 at A4</figcaption>
         </figure>
       </div>
     </section>
 
     <section>
-      <div class="rearrange">
-        <div>
-          <h2>Move the sofa.<br>Not your back.</h2>
-          <p class="sub">See your own furniture in new places before lifting a thing. Tap for an idea and LightCapture suggests a layout, with every piece at its real size and doors and walkways in mind. Or move the pieces yourself.</p>
-          <button class="idea" type="button" id="idea"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><g fill="currentColor"><circle cx="6.5" cy="6.5" r="1.5"/><circle cx="13.5" cy="13.5" r="1.5"/><circle cx="10" cy="10" r="1.5"/></g></svg>Give me an idea</button>
-        </div>
-        <div class="plan">
-          <svg viewBox="-1.35 -3.48 5.4 5.02" role="img" aria-label="Animated floor plan: LightCapture moving a living room's furniture between its current layout and three suggested ones">
-            <path d="M-1.154-3.282H3.412V-1.753H3.855V1.346H-1.154Z" class="floor"/>
-            <path class="gap" d="M-.65 1.346H.13M-1.154-2.506V-1.764"/><path class="door" d="M.13 1.346V.565A.78.78 0 0 0-.65 1.346M-1.154-1.764H-.411A.743.743 0 0 0-1.154-2.506"/>
-            <path class="win" d="M3.855-1.47V-.418M3.855-.024V1.048"/><rect class="tv" x="1.03" y="-3.2" width="1.2" height=".08" rx=".03"/>
-            <g style="transform:translate(0.539px,-1.137px) rotate(-180.0deg);animation-name:p5"><rect x="-0.240" y="-0.285" width="0.480" height="0.570" rx="0.09" class="body"/><rect x="-0.240" y="-0.285" width="0.480" height="0.100" rx="0.05" class="back"/></g>
-            <g style="transform:translate(0.561px,-2.412px) rotate(0.0deg);animation-name:p6"><rect x="-0.240" y="-0.285" width="0.480" height="0.570" rx="0.09" class="body"/><rect x="-0.240" y="-0.285" width="0.480" height="0.100" rx="0.05" class="back"/></g>
-            <g style="transform:translate(1.264px,-1.762px) rotate(90.0deg);animation-name:p7"><rect x="-0.240" y="-0.285" width="0.480" height="0.570" rx="0.09" class="body"/><rect x="-0.240" y="-0.285" width="0.480" height="0.100" rx="0.05" class="back"/></g>
-            <g style="transform:translate(1.835px,1.060px) rotate(-180.0deg);animation-name:p8"><rect x="-0.210" y="-0.260" width="0.420" height="0.520" rx="0.09" class="body"/><rect x="-0.210" y="-0.260" width="0.420" height="0.100" rx="0.05" class="back"/></g>
-            <g style="transform:translate(3.182px,-0.256px) rotate(90.0deg);animation-name:p0"><rect x="-1.355" y="-0.590" width="2.710" height="1.180" rx="0.1" class="body"/><rect x="-1.355" y="-0.590" width="2.710" height="0.220" rx="0.09" class="back"/><rect x="-1.355" y="-0.590" width="0.160" height="1.180" rx="0.08" class="back"/><rect x="1.195" y="-0.590" width="0.160" height="1.180" rx="0.08" class="back"/><path class="ln" d="M-0.398 -0.350V0.560"/><path class="ln" d="M0.398 -0.350V0.560"/></g>
-            <g style="transform:translate(0.712px,0.837px) rotate(180.0deg);animation-name:p1"><rect x="-0.415" y="-0.505" width="0.830" height="1.010" rx="0.1" class="body"/><rect x="-0.415" y="-0.505" width="0.830" height="0.220" rx="0.09" class="back"/><rect x="-0.415" y="-0.505" width="0.160" height="1.010" rx="0.08" class="back"/><rect x="0.255" y="-0.505" width="0.160" height="1.010" rx="0.08" class="back"/></g>
-            <g style="transform:translate(2.995px,-2.569px) rotate(90.0deg);animation-name:p2"><rect x="-0.370" y="-0.395" width="0.740" height="0.790" rx="0.1" class="body"/><rect x="-0.370" y="-0.395" width="0.740" height="0.220" rx="0.09" class="back"/><rect x="-0.370" y="-0.395" width="0.160" height="0.790" rx="0.08" class="back"/><rect x="0.210" y="-0.395" width="0.160" height="0.790" rx="0.08" class="back"/></g>
-            <g style="transform:translate(1.743px,-0.304px) rotate(-90.0deg);animation-name:p3"><rect x="-0.600" y="-0.365" width="1.200" height="0.730" rx="0.06" class="table"/></g>
-            <g style="transform:translate(0.496px,-1.787px) rotate(90.0deg);animation-name:p4"><rect x="-0.560" y="-0.460" width="1.120" height="0.920" rx="0.06" class="table"/></g>
-          </svg>
-          <div class="state" aria-hidden="true"><span>Now</span><span>Idea 1</span><span>Idea 2</span><span>Idea 3</span></div>
-        </div>
+      <h2>Move the sofa. Not your back.</h2>
+      <p class="sub">See your own furniture in new places before lifting a thing. Tap for an idea and LightCapture suggests a layout, with every piece at its real size and doors and walkways in mind. Or move the pieces yourself.</p>
+      <div class="plans">
+        <figure class="paper">
+          <img src="plan.png" alt="Floor plan made by LightCapture: a 22.5 square metre living room with wall lengths, doors, windows and furniture" width="900" height="854" loading="lazy">
+          <figcaption><b>Floor plan</b>22.5 m² living room, 1:50 at A4</figcaption>
+        </figure>
+        <figure>
+          <div class="plan">
+            <svg viewBox="-1.35 -3.48 5.4 5.02" role="img" aria-label="Animated floor plan: LightCapture moving a living room's furniture between its current layout and three suggested ones">
+              <path d="M-1.154-3.282H3.412V-1.753H3.855V1.346H-1.154Z" class="floor"/>
+              <path class="gap" d="M-.65 1.346H.13M-1.154-2.506V-1.764"/><path class="door" d="M.13 1.346V.565A.78.78 0 0 0-.65 1.346M-1.154-1.764H-.411A.743.743 0 0 0-1.154-2.506"/>
+              <path class="win" d="M3.855-1.47V-.418M3.855-.024V1.048"/><rect class="tv" x="1.03" y="-3.2" width="1.2" height=".08" rx=".03"/>
+              <g style="transform:translate(0.539px,-1.137px) rotate(-180.0deg);animation-name:p5"><rect x="-0.240" y="-0.285" width="0.480" height="0.570" rx="0.09" class="body"/><rect x="-0.240" y="-0.285" width="0.480" height="0.100" rx="0.05" class="back"/></g>
+              <g style="transform:translate(0.561px,-2.412px) rotate(0.0deg);animation-name:p6"><rect x="-0.240" y="-0.285" width="0.480" height="0.570" rx="0.09" class="body"/><rect x="-0.240" y="-0.285" width="0.480" height="0.100" rx="0.05" class="back"/></g>
+              <g style="transform:translate(1.264px,-1.762px) rotate(90.0deg);animation-name:p7"><rect x="-0.240" y="-0.285" width="0.480" height="0.570" rx="0.09" class="body"/><rect x="-0.240" y="-0.285" width="0.480" height="0.100" rx="0.05" class="back"/></g>
+              <g style="transform:translate(1.835px,1.060px) rotate(-180.0deg);animation-name:p8"><rect x="-0.210" y="-0.260" width="0.420" height="0.520" rx="0.09" class="body"/><rect x="-0.210" y="-0.260" width="0.420" height="0.100" rx="0.05" class="back"/></g>
+              <g style="transform:translate(3.182px,-0.256px) rotate(90.0deg);animation-name:p0"><rect x="-1.355" y="-0.590" width="2.710" height="1.180" rx="0.1" class="body"/><rect x="-1.355" y="-0.590" width="2.710" height="0.220" rx="0.09" class="back"/><rect x="-1.355" y="-0.590" width="0.160" height="1.180" rx="0.08" class="back"/><rect x="1.195" y="-0.590" width="0.160" height="1.180" rx="0.08" class="back"/><path class="ln" d="M-0.398 -0.350V0.560"/><path class="ln" d="M0.398 -0.350V0.560"/></g>
+              <g style="transform:translate(0.712px,0.837px) rotate(180.0deg);animation-name:p1"><rect x="-0.415" y="-0.505" width="0.830" height="1.010" rx="0.1" class="body"/><rect x="-0.415" y="-0.505" width="0.830" height="0.220" rx="0.09" class="back"/><rect x="-0.415" y="-0.505" width="0.160" height="1.010" rx="0.08" class="back"/><rect x="0.255" y="-0.505" width="0.160" height="1.010" rx="0.08" class="back"/></g>
+              <g style="transform:translate(2.995px,-2.569px) rotate(90.0deg);animation-name:p2"><rect x="-0.370" y="-0.395" width="0.740" height="0.790" rx="0.1" class="body"/><rect x="-0.370" y="-0.395" width="0.740" height="0.220" rx="0.09" class="back"/><rect x="-0.370" y="-0.395" width="0.160" height="0.790" rx="0.08" class="back"/><rect x="0.210" y="-0.395" width="0.160" height="0.790" rx="0.08" class="back"/></g>
+              <g style="transform:translate(1.743px,-0.304px) rotate(-90.0deg);animation-name:p3"><rect x="-0.600" y="-0.365" width="1.200" height="0.730" rx="0.06" class="table"/></g>
+              <g style="transform:translate(0.496px,-1.787px) rotate(90.0deg);animation-name:p4"><rect x="-0.560" y="-0.460" width="1.120" height="0.920" rx="0.06" class="table"/></g>
+            </svg>
+            <div class="try"><button class="idea" type="button" id="idea"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="2" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><g fill="currentColor"><circle cx="6.5" cy="6.5" r="1.5"/><circle cx="13.5" cy="13.5" r="1.5"/><circle cx="10" cy="10" r="1.5"/></g></svg>Give me an idea</button><div class="state" aria-hidden="true"><span>Now</span><span>Idea 1</span><span>Idea 2</span><span>Idea 3</span></div></div>
+          </div>
+          <figcaption><b>Furniture ideas</b>The same room, three new layouts</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -264,6 +291,22 @@
   </footer>
 </div>
 <script>
+  // The walkthrough plays by itself, except for visitors who ask for less motion. A press stops or starts it.
+  (function () {
+    var button = document.getElementById('walk'), video = button.querySelector('video'), moving = new Image();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { video.autoplay = false; video.pause(); }
+    else video.play().catch(function (e) {
+      // Safari in Low Power Mode: no video by itself, but it does show the same file as a moving picture.
+      if (e.name !== 'NotAllowedError') return;
+      moving.onload = function () { if (video.paused) video.replaceWith(moving); };
+      moving.alt = ''; moving.src = video.src;
+    });
+    button.addEventListener('click', function () {
+      if (moving.isConnected) moving.replaceWith(video);
+      else if (video.paused) video.play(); else video.pause();
+    });
+  })();
+
   // "Give me an idea": jump to the start of the next furniture move (the loop is 14 s).
   document.getElementById('idea').addEventListener('click', function () {
     var plan = document.querySelector('.plan');
